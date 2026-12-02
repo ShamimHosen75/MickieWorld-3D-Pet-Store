@@ -1,0 +1,12 @@
+node_modules
+dist
+test-results
+playwright-report
+*.log
+.DS_Store
+references/*.mp4
+references/frames/*.jpg
+tsconfig.tsbuildinfo
+.env
+.env.*
+!.env.example
