@@ -90,7 +90,7 @@ export function Delivery() {
                 <path d="M140 178 h46 v-22 l-14 -24 h-32Z" fill="#1F4D3B" />
                 <path d="M146 152 v-16 h22 l10 16Z" fill="#CECEAE" />
                 <text x="85" y="158" textAnchor="middle" fontFamily="DM Sans, Arial" fontWeight="700" fontSize="15" fill="#F3EFE3">
-                  mickieworld.
+                  mickie<tspan fill="#D18757">world</tspan>.
                 </text>
                 <rect x="36" y="114" width="34" height="18" rx="3" fill="#D18757" />
                 <rect x="72" y="118" width="24" height="14" rx="3" fill="#E8E0C9" />
