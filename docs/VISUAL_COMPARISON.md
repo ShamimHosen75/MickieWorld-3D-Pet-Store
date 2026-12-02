@@ -14,7 +14,7 @@ Individual MickieWorld captures: `references/screenshots/mickieworld/desktop-cha
 | 3 Collection | Close pass over a food bag, pump bottle, bowl and rope toy with a numbered product list | Packaging is original MickieWorld art; list shows real catalogue prices and opens the product modal |
 | 4 Philosophy | Animal resting on a stepped round sage podium, four values listed | Original cat model and MickieWorld copy |
 | 5 Their World | Camera rises for a high overview of the arcade | Overview angle tuned so the whole corridor reads on 16:9 and on phones |
-| Footer | Oversized dark-green wordmark on cream | Wordmark is `mickieworld` |
+| Footer | Oversized dark-green wordmark on cream | Wordmark is `MickieWorld` (two-tone) |
 
 ## Known visual gaps
 - Fur and faces are simpler than the reference's rendered animals. A licensed rigged GLB can be swapped in per animal (MODEL_INTEGRATION_GUIDE).

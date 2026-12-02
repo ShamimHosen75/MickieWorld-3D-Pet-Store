@@ -93,7 +93,7 @@ export function Footer() {
 
       <div className="wrap relative mt-16">
         <p className="display select-none whitespace-nowrap text-[clamp(3.4rem,16.4vw,15.5rem)] leading-[0.78] tracking-[-0.06em] text-primary" aria-hidden="true">
-          mickie<span className="text-secondary">world</span><span className="text-accent">.</span>
+          Mickie<span className="text-secondary">World</span><span className="text-accent">.</span>
         </p>
       </div>
       <div className="wrap flex flex-col items-start justify-between gap-3 border-t border-line py-6 text-xs text-ink-soft sm:flex-row sm:items-center">

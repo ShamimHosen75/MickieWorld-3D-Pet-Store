@@ -24,7 +24,7 @@ export const palette = {
 
 export const brandCopy = {
   name: 'MickieWorld',
-  wordmark: 'mickieworld',
+  wordmark: 'MickieWorld',
   tagline: 'Where Happy Pets Belong.',
   slogan: 'A Little World of Big Love.',
   headerSlogan: ['A little world.', 'Of big love.'],

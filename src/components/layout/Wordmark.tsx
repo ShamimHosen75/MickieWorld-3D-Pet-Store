@@ -1,7 +1,7 @@
 export function Wordmark({ className = '' }: { className?: string }) {
   return (
     <span className={`display inline-flex items-baseline text-[1.55rem] leading-none tracking-[-0.045em] ${className}`}>
-      mickie<span className="text-secondary">world</span>
+      Mickie<span className="text-secondary">World</span>
       <span className="text-accent">.</span>
     </span>
   );

@@ -14,7 +14,7 @@
 | Products | 8–12 s | Close pass over a food bag, pump bottle, bowl and rope toy; numbered product list | Chapter 3 "The Collection": procedural MickieWorld-label products, 3-item list |
 | Philosophy | 12–15 s | Cat on stepped sage podium, four values | Chapter 4 "Our Philosophy": cat on the sunny steps, four themes |
 | Overview | 15–18 s | Camera rises above the arcade to show the whole world | Chapter 5 "Their World": high overview |
-| Footer | 18–26 s | Huge dark-green wordmark on cream | Oversized `mickieworld` wordmark footer |
+| Footer | 18–26 s | Huge dark-green wordmark on cream | Oversized two-tone `MickieWorld` wordmark footer |
 
 Constant UI: logo top left, three small nav links top right, a "Simpler view" style control lower left, chapter markers, thin rules, dark-green pill buttons.
 

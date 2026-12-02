@@ -191,7 +191,7 @@ export function labelTexture(opts: {
   ctx.fillStyle = palette.primary;
   ctx.textAlign = 'center';
   ctx.font = `700 ${Math.round(w * 0.1)}px "DM Sans", Arial, sans-serif`;
-  ctx.fillText('mickieworld.', w / 2, h * 0.16);
+  ctx.fillText('MickieWorld.', w / 2, h * 0.16);
   // accent medallion
   ctx.fillStyle = accent;
   ctx.beginPath();

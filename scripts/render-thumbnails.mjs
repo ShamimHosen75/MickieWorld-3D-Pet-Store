@@ -1,6 +1,6 @@
 // Renders listing images from the real procedural 3D models via /?thumb=… and writes WebP files.
 // Usage: node scripts/render-thumbnails.mjs <baseUrl> [onlyId]
-import { chromium } from 'playwright';
+import { chromium } from '@playwright/test';
 import sharp from 'sharp';
 import { mkdirSync, readFileSync } from 'node:fs';
 

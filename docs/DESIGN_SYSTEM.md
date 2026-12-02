@@ -26,7 +26,7 @@ Tokens live in `src/styles/index.css` (`@theme`) and are mirrored for Three.js i
 `.wrap` (max-width container), `.btn` + `.btn-primary` / `.btn-outline` / `.btn-ghost` (pill buttons, 44 px min height), `.chip` (toggle chips with `aria-pressed` styling), `.field` (inputs and selects), `.marker`, `.display`, `.editorial`, `.reveal` (fade-up on view), `.link-underline`, `.no-scrollbar`.
 
 ## Brand assets
-Logo, icon and favicon come from the supplied PNGs in `references/` and are generated into `public/branding` and `public/icons` by `npm run icons`. The footer wordmark is typeset text (`mickieworld`), not an image.
+Logo, icon and favicon come from the supplied PNGs in `references/` and are generated into `public/branding` and `public/icons` by `npm run icons`. The footer wordmark is typeset text (`MickieWorld`, "Mickie" in primary green, "World" in secondary orange), not an image.
 
 ## Accessibility rules
 - Text contrast: ink on cream is about 11:1; secondary red on cream about 5.6:1.
