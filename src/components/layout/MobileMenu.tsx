@@ -4,6 +4,7 @@ import { useSceneStore } from '../../stores/sceneStore';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { navLinks } from './Header';
 import { scrollToChapter, scrollToId } from '../../utils/scroll';
+import { navigate } from '../../utils/route';
 import { BrandLockup } from './Wordmark';
 import { ViewToggle } from './ViewToggle';
 
@@ -31,7 +32,7 @@ export function MobileMenu() {
                 className="display w-full border-b border-line py-3 text-left text-3xl"
                 onClick={() => {
                   close();
-                  setTimeout(() => ('chapter' in l && viewMode === 'immersive' ? scrollToChapter(l.chapter) : scrollToId(l.id)), 50);
+                  setTimeout(() => (l.id === 'shop' ? navigate('/shop') : 'chapter' in l && viewMode === 'immersive' ? scrollToChapter(l.chapter) : scrollToId(l.id)), 50);
                 }}
               >
                 {l.label}

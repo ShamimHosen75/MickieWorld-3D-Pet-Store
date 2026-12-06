@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Search, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowRight, Search, SlidersHorizontal, X } from 'lucide-react';
 import { brands, products } from '../data/products';
 import { petCategories, productCategories } from '../data/categories';
 import { activeFilterCount, defaultFilters, filterProducts, sizeOptions } from '../utils/filterProducts';
@@ -11,6 +11,10 @@ import { useRevealAll } from '../hooks/useReveal';
 import { Sheet } from '../components/ui/Sheet';
 import { track } from '../utils/analytics';
 import { PawIcon } from '../components/ui/Icons';
+import { navigate } from '../utils/route';
+
+/** How many products the home page shows before "See all". */
+export const HOME_PRODUCT_LIMIT = 12;
 
 const sorts: { value: SortKey; label: string }[] = [
   { value: 'featured', label: 'Featured' },
@@ -21,9 +25,33 @@ const sorts: { value: SortKey; label: string }[] = [
 
 const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
-export function ProductCollection() {
-  const [filters, setFilters] = useState<ProductFilters>(defaultFilters);
-  const [queryInput, setQueryInput] = useState('');
+const petSlugs = new Set<string>(petCategories.map((p) => p.slug));
+
+/** Filters passed to the shop page in its URL, e.g. `/shop?pet=cats&q=treats`. */
+function filtersFromUrl(search: string): { filters: ProductFilters; query: string } {
+  const params = new URLSearchParams(search);
+  const pets = params.getAll('pet').filter((p): p is PetSlug => petSlugs.has(p));
+  const query = params.get('q') ?? '';
+  return { filters: { ...defaultFilters, pets, query }, query };
+}
+
+function shopUrl(filters: ProductFilters) {
+  const params = new URLSearchParams();
+  filters.pets.forEach((p) => params.append('pet', p));
+  if (filters.query.trim()) params.set('q', filters.query.trim());
+  const qs = params.toString();
+  return qs ? `/shop?${qs}` : '/shop';
+}
+
+/**
+ * The product grid with search, filters and sort.
+ * On the home page (`limit` set) it shows the first few results and a "See all" button;
+ * on the shop page (`page`) it shows every result.
+ */
+export function ProductCollection({ limit, page = false }: { limit?: number; page?: boolean }) {
+  const [initial] = useState(() => (page ? filtersFromUrl(window.location.search) : { filters: defaultFilters, query: '' }));
+  const [filters, setFilters] = useState<ProductFilters>(initial.filters);
+  const [queryInput, setQueryInput] = useState(initial.query);
   const [sheet, setSheet] = useState(false);
   const query = useDebounced(queryInput, 220);
   const shopPet = useUiStore((s) => s.shopPet);
@@ -41,6 +69,9 @@ export function ProductCollection() {
   }, [query]);
 
   const results = useMemo(() => filterProducts(products, filters), [filters]);
+  const shown = limit ? results.slice(0, limit) : results;
+  const hasMore = shown.length < results.length;
+  const seeAllUrl = shopUrl(filters);
   const sizes = useMemo(() => sizeOptions(products), []);
   const active = activeFilterCount(filters);
   useRevealAll([results]);
@@ -53,14 +84,35 @@ export function ProductCollection() {
   const sidebar = <FilterPanel filters={filters} setFilters={setFilters} sizes={sizes} />;
 
   return (
-    <section id="collection-grid" aria-labelledby="collection-title" className="scroll-mt-20 border-t border-line bg-muted/40 py-20">
+    <section id="collection-grid" aria-labelledby="collection-title" className={page ? 'scroll-mt-20 pb-20 pt-28 md:pt-36' : 'scroll-mt-20 border-t border-line bg-muted/40 py-20'}>
       <div className="wrap">
+        {page && (
+          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-ink-soft">
+            <ol className="flex items-center gap-2">
+              <li>
+                <a href="/" onClick={(e) => (e.preventDefault(), navigate('/'))} className="link-underline">
+                  Home
+                </a>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" className="font-semibold text-ink">
+                Shop
+              </li>
+            </ol>
+          </nav>
+        )}
         <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <p className="marker text-secondary">Complete collection</p>
-            <h2 id="collection-title" className="display mt-3 text-[clamp(1.9rem,4.5vw,3.2rem)]">
-              Find their <span className="editorial">favorites.</span>
-            </h2>
+            <p className="marker text-secondary">{page ? 'Shop all products' : 'Complete collection'}</p>
+            {page ? (
+              <h1 id="collection-title" className="display mt-3 text-[clamp(2.2rem,5.5vw,3.8rem)]">
+                Everything for their <span className="editorial">little world.</span>
+              </h1>
+            ) : (
+              <h2 id="collection-title" className="display mt-3 text-[clamp(1.9rem,4.5vw,3.2rem)]">
+                Find their <span className="editorial">favorites.</span>
+              </h2>
+            )}
           </div>
           <div className="flex w-full flex-col gap-2 sm:flex-row md:w-auto">
             <label className="relative block sm:w-72">
@@ -115,7 +167,15 @@ export function ProductCollection() {
           <div>
             <div className="mb-4 flex items-center justify-between text-sm">
               <p aria-live="polite" data-testid="result-count">
-                <strong>{results.length}</strong> {results.length === 1 ? 'product' : 'products'}
+                {hasMore ? (
+                  <>
+                    Showing <strong>{shown.length}</strong> of <strong>{results.length}</strong> products
+                  </>
+                ) : (
+                  <>
+                    <strong>{results.length}</strong> {results.length === 1 ? 'product' : 'products'}
+                  </>
+                )}
               </p>
               {active > 0 && (
                 <button type="button" onClick={clearAll} className="font-semibold text-secondary underline-offset-2 hover:underline">
@@ -124,11 +184,29 @@ export function ProductCollection() {
               )}
             </div>
             {results.length ? (
-              <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4 md:gap-4">
-                {results.map((p, i) => (
-                  <ProductCard key={p.id} product={p} index={i} />
-                ))}
-              </div>
+              <>
+                <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4 md:gap-4">
+                  {shown.map((p, i) => (
+                    <ProductCard key={p.id} product={p} index={i} />
+                  ))}
+                </div>
+                {limit && (
+                  <div className="mt-10 flex justify-center">
+                    <a
+                      href={seeAllUrl}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        track('view_content', { content_type: 'shop' });
+                        navigate(seeAllUrl);
+                      }}
+                      className="btn btn-primary"
+                      data-testid="see-all-products"
+                    >
+                      {hasMore ? `See all ${results.length} products` : 'See all products'} <ArrowRight className="size-4" />
+                    </a>
+                  </div>
+                )}
+              </>
             ) : (
               <div className="grid place-items-center rounded-2xl border border-dashed border-line bg-cream px-6 py-16 text-center">
                 <PawIcon className="size-8 text-sage" />

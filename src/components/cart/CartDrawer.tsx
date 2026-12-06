@@ -1,6 +1,7 @@
 import { ShoppingBag, Trash2 } from 'lucide-react';
 import { useCartStore } from '../../stores/cartStore';
 import { useUiStore } from '../../stores/uiStore';
+import { navigate } from '../../utils/route';
 import { Sheet } from '../ui/Sheet';
 import { QuantityStepper } from '../ui/QuantityStepper';
 import { WhatsAppIcon } from '../ui/Icons';
@@ -75,8 +76,12 @@ export function CartDrawer() {
           <p className="display mt-4 text-xl">Your bag is empty.</p>
           <p className="mt-2 text-sm text-ink-soft">Little things for their little world are waiting.</p>
           <a
-            href="#shop"
-            onClick={() => close()}
+            href="/shop"
+            onClick={(e) => {
+              e.preventDefault();
+              close();
+              navigate('/shop');
+            }}
             className="btn btn-primary mt-6"
           >
             Explore the shop

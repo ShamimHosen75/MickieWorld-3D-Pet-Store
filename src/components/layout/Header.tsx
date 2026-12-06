@@ -7,6 +7,7 @@ import { useWishlistStore } from '../../stores/wishlistStore';
 import { useUiStore } from '../../stores/uiStore';
 import { useSceneStore } from '../../stores/sceneStore';
 import { scrollToChapter, scrollToId } from '../../utils/scroll';
+import { navigate, useRouteStore } from '../../utils/route';
 
 export const navLinks = [
   { label: 'The Companions', chapter: 1, id: 'companions' },
@@ -22,7 +23,9 @@ export function Header() {
   const open = useUiStore((s) => s.open);
   const chapterIndex = useSceneStore((s) => s.chapterIndex);
   const viewMode = useSceneStore((s) => s.viewMode);
-  const [inShop, setInShop] = useState(false);
+  const route = useRouteStore((s) => s.route);
+  const [scrolledToShop, setScrolledToShop] = useState(false);
+  const inShop = route === 'shop' || scrolledToShop;
   const [bump, setBump] = useState(false);
 
   useEffect(() => {
@@ -35,21 +38,22 @@ export function Header() {
   useEffect(() => {
     const shop = document.getElementById('shop');
     if (!shop) return;
-    const onScroll = () => setInShop(shop.getBoundingClientRect().top < 120);
+    const onScroll = () => setScrolledToShop(shop.getBoundingClientRect().top < 120);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [route]);
 
   const go = (link: (typeof navLinks)[number]) => {
-    if ('chapter' in link && viewMode === 'immersive') scrollToChapter(link.chapter);
+    if (link.id === 'shop') navigate('/shop');
+    else if ('chapter' in link && viewMode === 'immersive') scrollToChapter(link.chapter);
     else scrollToId(link.id);
   };
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${inShop ? 'bg-cream/92 backdrop-blur-md' : ''}`}>
       <div className="wrap flex h-[68px] items-center gap-4 md:h-[78px]">
-        <a href="#top" onClick={(e) => (e.preventDefault(), window.scrollTo({ top: 0, behavior: 'smooth' }))} className="shrink-0" aria-label="MickieWorld home">
+        <a href="/" onClick={(e) => (e.preventDefault(), route === 'home' ? window.scrollTo({ top: 0, behavior: 'smooth' }) : navigate('/'))} className="shrink-0" aria-label="MickieWorld home">
           <BrandLockup compact />
         </a>
         <span className="hidden h-8 w-px bg-line md:block" aria-hidden="true" />

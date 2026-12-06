@@ -93,3 +93,30 @@ test('COD checkout validates and prepares the WhatsApp message', async ({ page }
   const stored = await page.evaluate(() => JSON.stringify(localStorage));
   expect(stored).not.toContain('Rahim');
 });
+
+test('home shows 12 products and "See all" opens the full shop page', async ({ page }) => {
+  await openSimple(page);
+  const grid = page.locator('#collection-grid');
+  await grid.scrollIntoViewIfNeeded();
+  await expect(grid.getByTestId('product-card')).toHaveCount(12);
+  await expect(grid.getByTestId('result-count')).toContainText('Showing 12 of 33');
+  await grid.getByTestId('see-all-products').click();
+  await expect(page).toHaveURL(/\/shop$/);
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.locator('#collection-grid').getByTestId('product-card')).toHaveCount(33);
+  await expect(page.getByTestId('see-all-products')).toHaveCount(0);
+  await page.goBack();
+  await expect(page.locator('#collection-grid').getByTestId('product-card')).toHaveCount(12);
+});
+
+test('shop page loads directly and keeps the pet filter from the home page', async ({ page }) => {
+  await openSimple(page);
+  const grid = page.locator('#collection-grid');
+  await grid.scrollIntoViewIfNeeded();
+  await grid.getByRole('group', { name: 'Filter by pet' }).getByRole('button', { name: 'Cats' }).click();
+  await grid.getByTestId('see-all-products').click();
+  await expect(page).toHaveURL(/\/shop\?pet=cats$/);
+  await page.reload();
+  await expect(page.locator('#collection-grid').getByTestId('result-count')).toContainText('14');
+  await expect(page.locator('#collection-grid').getByTestId('product-card')).toHaveCount(14);
+});
