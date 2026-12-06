@@ -49,8 +49,8 @@ export function ShopByPet() {
                   loading="lazy"
                   width={512}
                   height={512}
-                  className={`pointer-events-none absolute -bottom-3 right-0 object-contain transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-x-2 group-hover:scale-105 ${
-                    i === 0 ? 'w-[62%] md:w-[70%]' : 'w-[58%]'
+                  className={`pointer-events-none absolute inset-y-0 right-0 h-full object-cover [mask-image:linear-gradient(to_right,transparent,#000_38%)] transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105 ${
+                    i === 0 ? 'w-[68%] md:w-[72%]' : 'w-[62%]'
                   }`}
                 />
                 <span className="relative z-10 mt-6 inline-flex items-center gap-1.5 text-sm font-semibold">

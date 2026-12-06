@@ -12,7 +12,8 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "test:e2e": "playwright test --trace off",
-    "icons": "node scripts/generate-icons.mjs"
+    "icons": "node scripts/generate-icons.mjs",
+    "photos": "node scripts/fetch-photos.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.10",

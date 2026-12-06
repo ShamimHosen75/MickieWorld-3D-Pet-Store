@@ -74,7 +74,7 @@ export function SearchOverlay() {
                       }}
                       className="flex w-full items-center gap-3 py-3 text-left hover:bg-sand/40"
                     >
-                      <ProductImage src={p.images[0]} alt="" className="size-14 rounded-lg border border-line bg-white object-contain p-1" />
+                      <ProductImage src={p.images[0]} alt="" className="size-14 rounded-lg border border-line bg-white object-cover" />
                       <span className="flex-1">
                         <span className="block text-sm font-bold">{p.name}</span>
                         <span className="block text-xs text-ink-soft">

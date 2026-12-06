@@ -83,7 +83,7 @@ export function ProductModal() {
           {tab === '3d' && product.viewer3d ? (
             <ProductViewer productId={product.id} label={product.name} className="aspect-square w-full md:h-full md:aspect-auto md:min-h-[460px]" />
           ) : (
-            <ProductImage src={product.images[0]} alt={product.name} eager className="aspect-square w-full object-contain p-4 md:h-full" />
+            <ProductImage src={product.images[0]} alt={product.name} eager className="aspect-square w-full rounded-xl object-cover md:h-full" />
           )}
           {product.viewer3d && (
             <div className="absolute left-5 top-5 flex gap-1 rounded-full border border-line bg-cream/95 p-1 text-xs font-semibold shadow-sm md:left-7 md:top-7" role="tablist" aria-label="Product media">

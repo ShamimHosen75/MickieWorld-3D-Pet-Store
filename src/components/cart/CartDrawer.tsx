@@ -88,7 +88,7 @@ export function CartDrawer() {
             {items.map((item) => (
               <li key={item.id} className="flex gap-3 py-4">
                 <button type="button" onClick={() => openProduct(item.productId)} className="shrink-0" aria-label={`View ${item.productName}`}>
-                  <ProductImage src={item.image} alt="" className="size-20 rounded-lg border border-line bg-white object-contain p-1" />
+                  <ProductImage src={item.image} alt="" className="size-20 rounded-lg border border-line bg-white object-cover" />
                 </button>
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-bold leading-snug">{item.productName}</p>

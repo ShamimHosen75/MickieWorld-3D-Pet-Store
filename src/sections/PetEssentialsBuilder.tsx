@@ -127,7 +127,7 @@ export function PetEssentialsBuilder() {
                 <ul className="divide-y divide-line rounded-xl border border-line bg-cream/70 px-4">
                   {rows.map(({ slot, line, product, variant, unitPrice }) => (
                     <li key={slot} className="flex flex-wrap items-center gap-3 py-3">
-                      <ProductImage src={product.images[0]} alt="" className="size-12 rounded-md border border-line bg-white object-contain p-0.5" />
+                      <ProductImage src={product.images[0]} alt="" className="size-12 rounded-md border border-line bg-white object-cover" />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-bold">{product.name}</p>
                         {product.variants.length > 1 ? (
@@ -180,9 +180,9 @@ function LayeredBundle({ petImage, rows }: { petImage: string; rows: { id: strin
   const spots = ['left-[6%] bottom-[14%]', 'right-[6%] bottom-[12%]', 'left-[22%] bottom-[4%]', 'right-[22%] bottom-[2%]', 'left-[14%] top-[18%]', 'right-[14%] top-[18%]'];
   return (
     <div className="absolute inset-0">
-      <img src={petImage} alt="" className="absolute left-1/2 top-1/2 w-[46%] -translate-x-1/2 -translate-y-1/2" />
+      <img src={petImage} alt="" className="absolute left-1/2 top-1/2 aspect-square w-[42%] -translate-x-1/2 -translate-y-1/2 rounded-2xl object-cover shadow-lg ring-4 ring-white" />
       {rows.map((r, i) => (
-        <img key={r.id} src={r.image} alt={r.name} className={`absolute w-[24%] animate-[paw-pop_.5s_ease] ${spots[i % spots.length]}`} />
+        <img key={r.id} src={r.image} alt={r.name} className={`absolute aspect-square w-[22%] animate-[paw-pop_.5s_ease] rounded-xl object-cover shadow-md ring-2 ring-white ${spots[i % spots.length]}`} />
       ))}
     </div>
   );

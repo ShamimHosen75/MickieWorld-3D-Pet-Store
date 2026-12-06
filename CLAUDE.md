@@ -14,11 +14,10 @@
 - `scrollState.progress` (`src/stores/sceneStore.ts`) is the single source of truth for the world. Only the ScrollTrigger in `ImmersiveHero` writes it; `CameraRig` in `ImmersiveWorld.tsx` reads it each frame and evaluates the CatmullRom path from `src/config/camera.ts` via `src/utils/cameraPath.ts`. GSAP never animates the camera directly.
 - One persistent `<Canvas>`; `FrameGate` sets `frameloop="never"` when the world is off-screen.
 - Animals are hierarchical procedural rigs (`src/three/animals`); animation only rotates and scales pivots. `AnimalModel` swaps in a GLB when `modelPath` is set in `src/data/animals.ts`.
-- Products are procedural meshes (`src/three/products/ProductMesh.tsx`) keyed by `product.model.kind`. Listing images in `public/images/products` are renders of those meshes (`scripts/render-thumbnails.mjs`, route `/?thumb=product:<id>`).
+- Products are procedural meshes (`src/three/products/ProductMesh.tsx`) keyed by `product.model.kind`. Listing images in `public/images/products` are real photos (see below); `scripts/render-thumbnails.mjs` (route `/?thumb=product:<id>`) still renders the meshes but its output is no longer shipped.
 - Layout: world placements live in `src/config/scene.ts` and `src/data/animals.ts`; chapter copy in `src/config/chapters.ts`.
 
 ## When you change things
-- Changed a product's 3D model or added a product → re-render its thumbnail.
-- Changed the world or camera → re-capture the Simpler View images with `CLEAN=1 node scripts/capture-world.mjs <url> <tmpdir> 1280 800 chapter` and convert to `public/images/world/chapter-N.webp`.
+- **Every image on the site is a real photograph** (owner's rule): no AI-generated, illustrated or 3D-rendered images in `public/images`. Photos come from free Unsplash (not Unsplash+) or the owner. Added a product or want a different photo → edit `scripts/photos.manifest.json` and run `npm run photos [filter]`; it crops to webp and regenerates `docs/PHOTO_CREDITS.md`.
 - Grids with horizontally scrolling children need `min-w-0` on grid items, or mobile gets horizontal overflow.
 - A section `id` equal to a chapter id (`world`, `arrival`, …) exists in Simpler View, so test for `#world canvas`, not `#world`.

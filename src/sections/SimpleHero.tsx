@@ -10,7 +10,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 /**
  * Simpler View: the same five chapters as regular, accessible sections illustrated with static
- * renders captured from the 3D world (public/images/world). No WebGL, no scroll-jacking.
+ * real photographs (public/images/world). No WebGL, no scroll-jacking.
  */
 export function SimpleHero() {
   const requestShopPet = useUiStore((s) => s.requestShopPet);
