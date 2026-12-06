@@ -1,0 +1,62 @@
+{
+  "$comment": "Non-product image slots and the owner-supplied photo each uses (references/photos). Product images stay as the item renders (owner decision). Run `npm run photos [filter]` after editing.",
+  "background": "#f3ece1",
+  "slots": [
+    {
+      "out": "public/images/animals/cats.webp",
+      "size": [
+        600,
+        600
+      ],
+      "photo": "references/photos/persian-cat-client.webp"
+    },
+    {
+      "out": "public/images/animals/dogs.webp",
+      "size": [
+        600,
+        600
+      ],
+      "photo": "references/photos/golden-retriever-puppy-client.webp"
+    },
+    {
+      "out": "public/images/world/chapter-1.webp",
+      "size": [
+        1280,
+        800
+      ],
+      "photo": "references/photos/persian-cat-client.webp"
+    },
+    {
+      "out": "public/images/world/chapter-2.webp",
+      "size": [
+        1280,
+        800
+      ],
+      "photo": "references/photos/golden-retriever-puppy-client.webp"
+    },
+    {
+      "out": "public/images/world/chapter-3.webp",
+      "size": [
+        1280,
+        800
+      ],
+      "photo": "references/photos/kitten-client.webp"
+    },
+    {
+      "out": "public/images/world/chapter-4.webp",
+      "size": [
+        1280,
+        800
+      ],
+      "photo": "references/photos/persian-cat-client.webp"
+    },
+    {
+      "out": "public/images/world/chapter-5.webp",
+      "size": [
+        1280,
+        800
+      ],
+      "photo": "references/photos/golden-retriever-puppy-client.webp"
+    }
+  ]
+}
