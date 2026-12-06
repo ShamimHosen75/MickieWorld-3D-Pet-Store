@@ -3,6 +3,7 @@ import { storeConfig } from '../../config/store';
 import { brandCopy } from '../../config/brand';
 import { useUiStore } from '../../stores/uiStore';
 import { scrollToId } from '../../utils/scroll';
+import { navigate, useRouteStore } from '../../utils/route';
 import { WhatsAppIcon } from '../ui/Icons';
 import { whatsappUrl } from '../../utils/whatsapp';
 import type { PetSlug } from '../../types';
@@ -16,9 +17,9 @@ export function Footer() {
     scrollToId('collection-grid');
   };
   const nav: { label: string; action: () => void }[] = [
-    { label: 'Home', action: () => window.scrollTo({ top: 0, behavior: 'smooth' }) },
+    { label: 'Home', action: () => (useRouteStore.getState().route === 'home' ? window.scrollTo({ top: 0, behavior: 'smooth' }) : navigate('/')) },
     { label: 'The Companions', action: () => scrollToId('companions') },
-    { label: 'Shop', action: () => scrollToId('shop') },
+    { label: 'Shop', action: () => navigate('/shop') },
     { label: 'Cat Essentials', action: () => shop('cats') },
     { label: 'Dog Essentials', action: () => shop('dogs') },
     { label: 'Bird Essentials', action: () => shop('birds') },

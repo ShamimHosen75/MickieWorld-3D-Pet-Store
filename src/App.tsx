@@ -26,11 +26,14 @@ import { useRevealAll } from './hooks/useReveal';
 import { isWebGLAvailable, prefersReducedMotion } from './utils/webgl';
 import { products } from './data/products';
 import { track } from './utils/analytics';
+import { HOME_PRODUCT_LIMIT } from './sections/ProductCollection';
+import { useRouteStore } from './utils/route';
 
 export default function App() {
   const viewMode = useSceneStore((s) => s.viewMode);
   const viewModeChosen = useSceneStore((s) => s.viewModeChosen);
   const setViewMode = useSceneStore((s) => s.setViewMode);
+  const route = useRouteStore((s) => s.route);
   const [steps, setSteps] = useState(0);
   const [worldDrawn, setWorldDrawn] = useState(false);
 
@@ -38,7 +41,7 @@ export default function App() {
   useEffect(() => {
     if (!isWebGLAvailable()) setViewMode('simple', false);
     else if (!viewModeChosen && prefersReducedMotion()) setViewMode('simple', false);
-    track('view_content', { content_type: 'home' });
+    track('view_content', { content_type: useRouteStore.getState().route });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -59,35 +62,28 @@ export default function App() {
   }, []);
   const onWorldFailure = useCallback(() => setViewMode('simple', false), [setViewMode]);
 
-  useRevealAll([viewMode]);
+  useRevealAll([viewMode, route]);
+
+  useEffect(() => {
+    document.title = route === 'shop' ? 'Shop all products | MickieWorld' : homeTitle;
+  }, [route]);
 
   const loaderDone = viewMode === 'simple' ? steps >= 1 : worldDrawn;
 
   return (
     <>
-      <a href="#shop" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded focus:bg-primary focus:px-4 focus:py-2 focus:text-cream">
+      <a href={route === 'shop' ? '#collection-grid' : '#shop'} className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded focus:bg-primary focus:px-4 focus:py-2 focus:text-cream">
         Skip to shop
       </a>
-      <Loader steps={viewMode === 'simple' ? 3 : steps} done={loaderDone} onSimple={() => setViewMode('simple')} />
+      {route === 'home' && <Loader steps={viewMode === 'simple' ? 3 : steps} done={loaderDone} onSimple={() => setViewMode('simple')} />}
       <Header />
-      <main id="top">
-        {viewMode === 'immersive' ? (
-          <WorldErrorBoundary onError={onWorldFailure}>
-            <ImmersiveHero onWorldReady={onWorldReady} onWorldFailure={onWorldFailure} />
-          </WorldErrorBoundary>
-        ) : (
-          <SimpleHero />
-        )}
-        <ShopByPet />
-        <FeaturedProducts />
-        <ProductCollection />
-        <CategoryRows />
-        <ProductShowcase />
-        <PetEssentialsBuilder />
-        <BrandStory />
-        <Delivery />
-        <Faqs />
-      </main>
+      {route === 'shop' ? (
+        <main id="top">
+          <ProductCollection page />
+        </main>
+      ) : (
+        <HomePage viewMode={viewMode} onWorldReady={onWorldReady} onWorldFailure={onWorldFailure} />
+      )}
       <Footer />
       <CartDrawer />
       <WishlistDrawer />
@@ -100,6 +96,31 @@ export default function App() {
     </>
   );
 }
+
+function HomePage({ viewMode, onWorldReady, onWorldFailure }: { viewMode: 'immersive' | 'simple'; onWorldReady: () => void; onWorldFailure: () => void }) {
+  return (
+    <main id="top">
+      {viewMode === 'immersive' ? (
+        <WorldErrorBoundary onError={onWorldFailure}>
+          <ImmersiveHero onWorldReady={onWorldReady} onWorldFailure={onWorldFailure} />
+        </WorldErrorBoundary>
+      ) : (
+        <SimpleHero />
+      )}
+      <ShopByPet />
+      <FeaturedProducts />
+      <ProductCollection limit={HOME_PRODUCT_LIMIT} />
+      <CategoryRows />
+      <ProductShowcase />
+      <PetEssentialsBuilder />
+      <BrandStory />
+      <Delivery />
+      <Faqs />
+    </main>
+  );
+}
+
+const homeTitle = typeof document === 'undefined' ? 'MickieWorld' : document.title;
 
 function productLd() {
   return {
