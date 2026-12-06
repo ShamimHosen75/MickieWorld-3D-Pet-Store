@@ -18,6 +18,6 @@
 - Layout: world placements live in `src/config/scene.ts` and `src/data/animals.ts`; chapter copy in `src/config/chapters.ts`.
 
 ## When you change things
-- **Every image on the site is a real photograph** (owner's rule): no AI-generated, illustrated or 3D-rendered images in `public/images`. Photos come from free Unsplash (not Unsplash+) or the owner. Added a product or want a different photo → edit `scripts/photos.manifest.json` and run `npm run photos [filter]`; it crops to webp and regenerates `docs/PHOTO_CREDITS.md`.
+- **Every image on the site is a real photograph** (owner's rule): no AI-generated, illustrated or 3D-rendered images in `public/images`. Photos come only from the owner's uploads in `references/photos` (owner decision, 2026-12-06: no Unsplash). Added a product or want a different photo → edit `scripts/photos.manifest.json` and run `npm run photos [filter]`; it centres the cut-out on a soft backdrop and writes webp. Bird, rabbit and fish images are still 3D renders until the owner shares photos for them.
 - Grids with horizontally scrolling children need `min-w-0` on grid items, or mobile gets horizontal overflow.
 - A section `id` equal to a chapter id (`world`, `arrival`, …) exists in Simpler View, so test for `#world canvas`, not `#world`.

@@ -1,54 +1,230 @@
 {
-  "$comment": "Real photographs used on the site. Each slot lists Unsplash photo ids in order of preference; scripts/fetch-photos.mjs uses the first free (non-Unsplash+) one. A slot with `local` uses a client-supplied photo from references/photos instead.",
+  "$comment": "Every image slot and the owner-supplied photo it uses (references/photos). Run `npm run photos [filter]` after editing. Bird, rabbit and fish slots are missing until the owner shares photos for them.",
+  "background": "#f3ece1",
   "slots": [
-    { "out": "public/images/animals/cats.webp", "size": [600, 600], "local": "references/photos/persian-cat-client.webp", "background": "#f3ece1", "credit": "Supplied by the MickieWorld owner" },
-    { "out": "public/images/animals/dogs.webp", "size": [600, 600], "candidates": ["DsGeUBaJPwc", "Kfuix2rNl1g", "kWSLrSoN7Bg"] },
-    { "out": "public/images/animals/birds.webp", "size": [600, 600], "candidates": ["zOKrNguZwKo", "km2f-EUivRU", "_VrrhJih3bs"] },
-    { "out": "public/images/animals/rabbits.webp", "size": [600, 600], "candidates": ["u_kMWN-BWyU", "TG2DBMY9OZQ", "3a1NOxCBY10"] },
-    { "out": "public/images/animals/fish.webp", "size": [600, 600], "candidates": ["ayOUamNaPpw", "zoaoQZT_t2g", "XyYXk3wRTT4"] },
-
-    { "out": "public/images/products/cat-adult-chicken-fish.webp", "size": [600, 600], "candidates": ["OouGoqQuf64", "JtMepC0QyBk"] },
-    { "out": "public/images/products/cat-kitten-dry.webp", "size": [600, 600], "candidates": ["vKIfGqmPBro", "yLb792cdnUA"] },
-    { "out": "public/images/products/cat-senior-dry.webp", "size": [600, 600], "candidates": ["JtMepC0QyBk", "p-JX5Xk7Zoc"] },
-    { "out": "public/images/products/cat-tuna-wet.webp", "size": [600, 600], "candidates": ["yLb792cdnUA", "dA4v2bHLrk4"] },
-    { "out": "public/images/products/cat-creamy-chicken-treats.webp", "size": [600, 600], "candidates": ["UqZ1vBnhDsA"] },
-    { "out": "public/images/products/cat-salmon-treats.webp", "size": [600, 600], "candidates": ["dA4v2bHLrk4", "Us8fR51blQk"] },
-    { "out": "public/images/products/cat-grass-sticks.webp", "size": [600, 600], "candidates": ["1-7HIyC0aTE", "ho-9RtMAWdQ"] },
-    { "out": "public/images/products/cat-natural-litter.webp", "size": [600, 600], "candidates": ["jyGLSds74D4"] },
-    { "out": "public/images/products/cat-ceramic-bowl.webp", "size": [600, 600], "candidates": ["bIW1a6svo1k", "Vaz9XIITFQc", "zqq2jtMHwvA"] },
-    { "out": "public/images/products/cat-scratching-post.webp", "size": [600, 600], "candidates": ["eUHpKrnj-3k", "gfv6Qkr8NdI"] },
-    { "out": "public/images/products/cat-feather-wand.webp", "size": [600, 600], "candidates": ["58govqPOa1I", "Oz92sBVFrCo", "NQiYalekGCc"] },
-    { "out": "public/images/products/cat-soft-bed.webp", "size": [600, 600], "candidates": ["A7nK49HCqSI", "f6ZQIQ6wAmE"] },
-    { "out": "public/images/products/cat-grooming-brush.webp", "size": [600, 600], "candidates": ["4y7030O1XPQ", "fm-FXIrdI-A"] },
-    { "out": "public/images/products/cat-collar-bell.webp", "size": [600, 600], "candidates": ["Tzv_ad-zcpE", "iufQKsed_78"] },
-
-    { "out": "public/images/products/dog-puppy-dry.webp", "size": [600, 600], "candidates": ["xWKBOhVXBQ4", "VnubipXRmGE"] },
-    { "out": "public/images/products/dog-adult-dry.webp", "size": [600, 600], "candidates": ["TrmYHYdxhFQ", "VnubipXRmGE"] },
-    { "out": "public/images/products/dog-chicken-treats.webp", "size": [600, 600], "candidates": ["w6elADh_jww"] },
-    { "out": "public/images/products/dog-rope-toy.webp", "size": [600, 600], "candidates": ["ff221Bu56mI", "BDhkyg07ioc", "Zr6UMV1E2gQ"] },
-    { "out": "public/images/products/dog-collar.webp", "size": [600, 600], "candidates": ["-6k2LUGpS0o", "hYAJpcPo_eg"] },
-    { "out": "public/images/products/dog-harness.webp", "size": [600, 600], "candidates": ["H6Op4IYaPhI", "RE22Dt6IIQA", "iw0SowaRxeY"] },
-    { "out": "public/images/products/dog-ceramic-bowl.webp", "size": [600, 600], "candidates": ["QIbjKOsmIhQ", "VnubipXRmGE"] },
-    { "out": "public/images/products/pet-grooming-shampoo.webp", "size": [600, 600], "candidates": ["ypsunYZJfPI"] },
-
-    { "out": "public/images/products/bird-budgie-seed.webp", "size": [600, 600], "candidates": ["udsUJHk3vJw"] },
-    { "out": "public/images/products/bird-finch-seed.webp", "size": [600, 600], "candidates": ["xxWNvD6kwy4", "5Uf2wnh2MRA"] },
-    { "out": "public/images/products/bird-millet-treat.webp", "size": [600, 600], "candidates": ["bBDEuRsvQRE", "zOKrNguZwKo"] },
-    { "out": "public/images/products/bird-feeding-bowl.webp", "size": [600, 600], "candidates": ["_VrrhJih3bs", "0IbUU6VZZys"] },
-    { "out": "public/images/products/bird-perch.webp", "size": [600, 600], "candidates": ["rrcdPKAXyaQ", "V9VDd-2s3aE", "ycqIttygDMw"] },
-
-    { "out": "public/images/products/rabbit-pellets.webp", "size": [600, 600], "candidates": ["DYBcm-CDTcg", "6hC831t-ihM"] },
-    { "out": "public/images/products/rabbit-timothy-hay.webp", "size": [600, 600], "candidates": ["24btPEQzf70", "J_cEXi02nJQ"] },
-    { "out": "public/images/products/rabbit-ceramic-bowl.webp", "size": [600, 600], "candidates": ["Ywhxc4rekHs"] },
-    { "out": "public/images/products/rabbit-bedding.webp", "size": [600, 600], "candidates": ["0fcmNtBdEjo", "nfd6WAmIcO0"] },
-
-    { "out": "public/images/products/fish-flakes.webp", "size": [600, 600], "candidates": ["rclYiKi3scQ", "DjN33z8oJGI", "hBUQETapTFA"] },
-    { "out": "public/images/products/fish-goldfish-pellets.webp", "size": [600, 600], "candidates": ["XyYXk3wRTT4", "lfR13q-hjNg"] },
-
-    { "out": "public/images/world/chapter-1.webp", "size": [1280, 800], "candidates": ["O36ujE4ljzQ", "OOUlnUvZniU"] },
-    { "out": "public/images/world/chapter-2.webp", "size": [1280, 800], "candidates": ["Ivzo69e18nk", "OOUlnUvZniU"] },
-    { "out": "public/images/world/chapter-3.webp", "size": [1280, 800], "candidates": ["xuKLNbSvovg", "Oz92sBVFrCo"] },
-    { "out": "public/images/world/chapter-4.webp", "size": [1280, 800], "candidates": ["CXQgs12wFHc", "Hen3PrsTGsM"] },
-    { "out": "public/images/world/chapter-5.webp", "size": [1280, 800], "candidates": ["X8I_y1zAWo4", "YgGZkMWe-Fc"] }
+    {
+      "out": "public/images/animals/cats.webp",
+      "size": [
+        600,
+        600
+      ],
+      "photo": "references/photos/persian-cat-client.webp"
+    },
+    {
+      "out": "public/images/animals/dogs.webp",
+      "size": [
+        600,
+        600
+      ],
+      "photo": "references/photos/golden-retriever-puppy-client.webp"
+    },
+    {
+      "out": "public/images/products/cat-kitten-dry.webp",
+      "size": [
+        600,
+        600
+      ],
+      "photo": "references/photos/kitten-client.webp"
+    },
+    {
+      "out": "public/images/products/cat-senior-dry.webp",
+      "size": [
+        600,
+        600
+      ],
+      "photo": "references/photos/persian-cat-client.webp"
+    },
+    {
+      "out": "public/images/products/cat-tuna-wet.webp",
+      "size": [
+        600,
+        600
+      ],
+      "photo": "references/photos/kitten-client.webp"
+    },
+    {
+      "out": "public/images/products/cat-creamy-chicken-treats.webp",
+      "size": [
+        600,
+        600
+      ],
+      "photo": "references/photos/persian-cat-client.webp"
+    },
+    {
+      "out": "public/images/products/cat-salmon-treats.webp",
+      "size": [
+        600,
+        600
+      ],
+      "photo": "references/photos/kitten-client.webp"
+    },
+    {
+      "out": "public/images/products/cat-grass-sticks.webp",
+      "size": [
+        600,
+        600
+      ],
+      "photo": "references/photos/persian-cat-client.webp"
+    },
+    {
+      "out": "public/images/products/cat-natural-litter.webp",
+      "size": [
+        600,
+        600
+      ],
+      "photo": "references/photos/kitten-client.webp"
+    },
+    {
+      "out": "public/images/products/cat-ceramic-bowl.webp",
+      "size": [
+        600,
+        600
+      ],
+      "photo": "references/photos/persian-cat-client.webp"
+    },
+    {
+      "out": "public/images/products/cat-scratching-post.webp",
+      "size": [
+        600,
+        600
+      ],
+      "photo": "references/photos/kitten-client.webp"
+    },
+    {
+      "out": "public/images/products/cat-feather-wand.webp",
+      "size": [
+        600,
+        600
+      ],
+      "photo": "references/photos/persian-cat-client.webp"
+    },
+    {
+      "out": "public/images/products/cat-soft-bed.webp",
+      "size": [
+        600,
+        600
+      ],
+      "photo": "references/photos/kitten-client.webp"
+    },
+    {
+      "out": "public/images/products/cat-grooming-brush.webp",
+      "size": [
+        600,
+        600
+      ],
+      "photo": "references/photos/persian-cat-client.webp"
+    },
+    {
+      "out": "public/images/products/cat-collar-bell.webp",
+      "size": [
+        600,
+        600
+      ],
+      "photo": "references/photos/kitten-client.webp"
+    },
+    {
+      "out": "public/images/products/dog-puppy-dry.webp",
+      "size": [
+        600,
+        600
+      ],
+      "photo": "references/photos/golden-retriever-puppy-client.webp"
+    },
+    {
+      "out": "public/images/products/dog-adult-dry.webp",
+      "size": [
+        600,
+        600
+      ],
+      "photo": "references/photos/golden-retriever-puppy-client.webp"
+    },
+    {
+      "out": "public/images/products/dog-chicken-treats.webp",
+      "size": [
+        600,
+        600
+      ],
+      "photo": "references/photos/golden-retriever-puppy-client.webp"
+    },
+    {
+      "out": "public/images/products/dog-rope-toy.webp",
+      "size": [
+        600,
+        600
+      ],
+      "photo": "references/photos/golden-retriever-puppy-client.webp"
+    },
+    {
+      "out": "public/images/products/dog-collar.webp",
+      "size": [
+        600,
+        600
+      ],
+      "photo": "references/photos/golden-retriever-puppy-client.webp"
+    },
+    {
+      "out": "public/images/products/dog-harness.webp",
+      "size": [
+        600,
+        600
+      ],
+      "photo": "references/photos/golden-retriever-puppy-client.webp"
+    },
+    {
+      "out": "public/images/products/dog-ceramic-bowl.webp",
+      "size": [
+        600,
+        600
+      ],
+      "photo": "references/photos/golden-retriever-puppy-client.webp"
+    },
+    {
+      "out": "public/images/products/pet-grooming-shampoo.webp",
+      "size": [
+        600,
+        600
+      ],
+      "photo": "references/photos/golden-retriever-puppy-client.webp"
+    },
+    {
+      "out": "public/images/world/chapter-1.webp",
+      "size": [
+        1280,
+        800
+      ],
+      "photo": "references/photos/persian-cat-client.webp"
+    },
+    {
+      "out": "public/images/world/chapter-2.webp",
+      "size": [
+        1280,
+        800
+      ],
+      "photo": "references/photos/golden-retriever-puppy-client.webp"
+    },
+    {
+      "out": "public/images/world/chapter-3.webp",
+      "size": [
+        1280,
+        800
+      ],
+      "photo": "references/photos/kitten-client.webp"
+    },
+    {
+      "out": "public/images/world/chapter-4.webp",
+      "size": [
+        1280,
+        800
+      ],
+      "photo": "references/photos/persian-cat-client.webp"
+    },
+    {
+      "out": "public/images/world/chapter-5.webp",
+      "size": [
+        1280,
+        800
+      ],
+      "photo": "references/photos/golden-retriever-puppy-client.webp"
+    }
   ]
 }
