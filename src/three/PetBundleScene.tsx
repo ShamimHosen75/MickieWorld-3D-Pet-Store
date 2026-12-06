@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { ContactShadows, Environment, Lightformer, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
@@ -6,6 +6,7 @@ import type { BundleSlot, PetSlug } from '../types';
 import { productById } from '../data/products';
 import { ProductMesh, modelHeight } from './products/ProductMesh';
 import { AnimalModel } from './animals/AnimalModel';
+import { PhotoPet } from './animals/PhotoPet';
 import { Podium } from './architecture/Architecture';
 import { palette } from '../config/brand';
 import type { Species } from '../data/animals';
@@ -68,7 +69,14 @@ export default function PetBundleScene({ pet, selection }: { pet: PetSlug; selec
       </Environment>
       <Podium radius={1.85} height={0.22} color="sage" />
       <Podium radius={0.6} height={0.2} color="clay" position={[0, 0.22, 0]} />
-      <AnimalModel key={species} species={species} position={[0, 0.42, 0]} scale={species === 'bird' ? 2 : species === 'rabbit' ? 1.15 : 0.95} />
+      {species === 'cat' || species === 'dog' ? (
+        // Cats and dogs are the owner's real photos, animated in the 3D scene.
+        <Suspense fallback={null}>
+          <PhotoPet key={species} species={species} height={species === 'cat' ? 1.35 : 1.3} position={[0, 0.42, 0]} />
+        </Suspense>
+      ) : (
+        <AnimalModel key={species} species={species} position={[0, 0.42, 0]} scale={species === 'bird' ? 2 : species === 'rabbit' ? 1.15 : 0.95} />
+      )}
       {(Object.keys(slotPos) as BundleSlot[]).map((slot) => (
         <SlotItem key={`${pet}-${slot}`} slot={slot} productId={selection[slot] ?? null} />
       ))}
