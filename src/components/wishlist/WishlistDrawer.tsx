@@ -32,7 +32,7 @@ export function WishlistDrawer() {
             return (
               <li key={p.id} className="flex gap-3 py-4">
                 <button type="button" onClick={() => openProduct(p.id)} className="shrink-0" aria-label={`View ${p.name}`}>
-                  <ProductImage src={p.images[0]} alt="" className="size-20 rounded-lg border border-line bg-white object-cover" />
+                  <ProductImage src={p.images[0]} alt="" className="size-20 rounded-lg border border-line bg-white object-contain p-1" />
                 </button>
                 <div className="min-w-0 flex-1">
                   <button type="button" className="text-left text-sm font-bold leading-snug hover:text-secondary" onClick={() => openProduct(p.id)}>

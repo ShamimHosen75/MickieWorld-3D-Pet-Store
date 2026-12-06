@@ -32,7 +32,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
     <article className="reveal group flex flex-col rounded-xl border border-line bg-[#fbf8f1] p-2.5 transition-shadow duration-300 hover:shadow-[0_18px_40px_-24px_rgba(23,62,47,0.45)] sm:p-3" data-delay={(index % 5) * 70} data-testid="product-card">
       <div className="relative overflow-hidden rounded-lg border border-line/70 bg-white">
         <button type="button" onClick={() => openProduct(product.id)} className="block w-full" aria-label={`View details for ${product.name}`}>
-          <ProductImage src={product.images[0]} alt={product.name} className="aspect-square w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]" />
+          <ProductImage src={product.images[0]} alt={product.name} className="aspect-square w-full object-contain p-3 transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.06] group-hover:rotate-[1.5deg]" />
         </button>
         <button
           type="button"

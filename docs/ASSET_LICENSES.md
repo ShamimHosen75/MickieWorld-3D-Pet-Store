@@ -6,7 +6,7 @@
 | Derived icons, OG image, brand webps (`public/branding`, `public/icons`) | Generated from the client logo by `scripts/generate-icons.mjs` | Client-owned |
 | All 3D architecture, plants, animals and products | Original procedural geometry written in this repository (`src/three/`) | Project code |
 | Product labels and packaging art | Generated at runtime on canvas (`labelTexture` in `materials.ts`) | Project code |
-| Product, animal and Simpler View photos (`public/images/products`, `public/images/animals`, `public/images/world`) | Owner-supplied photos (Persian cat, kitten, golden retriever puppy in `references/photos`), placed by `scripts/build-photos.mjs` from `scripts/photos.manifest.json`. Bird, rabbit and fish images are still the earlier 3D renders until the owner shares photos | Client-supplied |
+| Animal and Simpler View photos (`public/images/animals`, `public/images/world`) | Owner-supplied photos (Persian cat, kitten, golden retriever puppy in `references/photos`), placed by `scripts/build-photos.mjs` from `scripts/photos.manifest.json`. Bird, rabbit and fish images are still the earlier 3D renders until the owner shares photos | Client-supplied |
 | Delivery illustration | Hand-written inline SVG in `sections/Delivery.tsx` | Project code |
 | Icons in the UI | lucide-react | ISC |
 | Fonts: DM Sans, Cormorant Garamond, Manrope | Google Fonts | SIL Open Font License 1.1 |

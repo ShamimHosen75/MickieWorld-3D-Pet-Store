@@ -180,9 +180,11 @@ function LayeredBundle({ petImage, rows }: { petImage: string; rows: { id: strin
   const spots = ['left-[6%] bottom-[14%]', 'right-[6%] bottom-[12%]', 'left-[22%] bottom-[4%]', 'right-[22%] bottom-[2%]', 'left-[14%] top-[18%]', 'right-[14%] top-[18%]'];
   return (
     <div className="absolute inset-0">
-      <img src={petImage} alt="" className="absolute left-1/2 top-1/2 aspect-square w-[42%] -translate-x-1/2 -translate-y-1/2 rounded-2xl object-cover shadow-lg ring-4 ring-white" />
+      <div className="absolute left-1/2 top-1/2 w-[42%] -translate-x-1/2 -translate-y-1/2">
+        <img key={petImage} src={petImage} alt="" className="aspect-square w-full animate-[paw-pop_.6s_ease,pet-float_4.5s_ease-in-out_.6s_infinite] rounded-2xl object-cover shadow-lg ring-4 ring-white" />
+      </div>
       {rows.map((r, i) => (
-        <img key={r.id} src={r.image} alt={r.name} className={`absolute aspect-square w-[22%] animate-[paw-pop_.5s_ease] rounded-xl object-cover shadow-md ring-2 ring-white ${spots[i % spots.length]}`} />
+        <img key={r.id} src={r.image} alt={r.name} className={`absolute w-[24%] animate-[paw-pop_.5s_ease] ${spots[i % spots.length]}`} />
       ))}
     </div>
   );
