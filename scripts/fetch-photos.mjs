@@ -8,7 +8,8 @@
  *   node scripts/fetch-photos.mjs dog-collar  # only slots whose output path contains the text
  *
  * Only free Unsplash photos are used: Unsplash+ (premium) candidates are skipped.
- * Needs network access to unsplash.com and images.unsplash.com.
+ * Needs a free Unsplash API access key (https://unsplash.com/developers) in UNSPLASH_ACCESS_KEY, and network
+ * access to api.unsplash.com and images.unsplash.com. (The old keyless unsplash.com/napi route now answers 401.)
  */
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
@@ -19,6 +20,13 @@ const filter = process.argv[2];
 const creditsPath = 'docs/PHOTO_CREDITS.md';
 const creditsJsonPath = 'scripts/photos.credits.json';
 const UA = 'MickieWorld-site-build/1.0';
+const KEY = process.env.UNSPLASH_ACCESS_KEY;
+const needsUnsplash = manifest.slots.some((s) => !s.local && (!filter || s.out.includes(filter)));
+if (needsUnsplash && !KEY) {
+  console.error('Set UNSPLASH_ACCESS_KEY to a free Unsplash API access key (https://unsplash.com/developers).');
+  process.exit(1);
+}
+const apiHeaders = { 'User-Agent': UA, Accept: 'application/json', 'Accept-Version': 'v1', Authorization: `Client-ID ${KEY}` };
 
 let previous = {};
 try {
@@ -28,7 +36,7 @@ try {
 }
 
 async function photoMeta(id) {
-  const res = await fetch(`https://unsplash.com/napi/photos/${encodeURIComponent(id)}`, { headers: { 'User-Agent': UA, Accept: 'application/json' } });
+  const res = await fetch(`https://api.unsplash.com/photos/${encodeURIComponent(id)}`, { headers: apiHeaders });
   if (!res.ok) throw new Error(`metadata ${id}: HTTP ${res.status}`);
   return res.json();
 }
@@ -81,7 +89,7 @@ for (const slot of manifest.slots) {
       const src = `${raw}${raw.includes('?') ? '&' : '?'}w=${Math.max(w, h) * 2}&q=85&fm=jpg`;
       const size = await writeWebp(await download(src), slot);
       // Unsplash asks API users to ping the download endpoint when a photo is used.
-      if (meta.links?.download_location) fetch(meta.links.download_location, { headers: { 'User-Agent': UA } }).catch(() => {});
+      if (meta.links?.download_location) fetch(meta.links.download_location, { headers: apiHeaders }).catch(() => {});
       credits[slot.out] = {
         source: 'unsplash',
         id,
